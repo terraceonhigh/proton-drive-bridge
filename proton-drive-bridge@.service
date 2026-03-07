@@ -1,0 +1,16 @@
+[Unit]
+Description=Proton Drive FUSE mount for %i
+Documentation=https://github.com/terraceonhigh/proton-drive-bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=forking
+ExecStartPre=/bin/mkdir -p %h/ProtonDrive
+ExecStart=rclone mount proton: %h/ProtonDrive --vfs-cache-mode writes --daemon
+ExecStop=fusermount -u %h/ProtonDrive
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
